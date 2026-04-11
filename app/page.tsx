@@ -4,7 +4,7 @@ import { FaWallet } from "react-icons/fa";
 import ConnectWallet from "@/components/ConnectWallet";
 import React, { useState } from "react";
 import { ccc } from "@ckb-ccc/connector-react";
-import EncryptDecryptToggle from "@/components/Toggle";
+import { IoIosSend } from "react-icons/io";
 
 export type Mode = "encrypt" | "decrypt";
 
@@ -27,62 +27,57 @@ export default function Home() {
           <ConnectWallet />
         </div>
       </header>
-      <div className="flex-1 w-full max-w-6xl mx-auto p-4">
-        {signer && (
-          <div className="mx-auto w-fit pt-6">
-            <EncryptDecryptToggle mode={mode} setMode={setMode} />
-          </div>
-        )}
+      <div className="w-full max-w-6xl mx-auto p-4 my-16">
         {signer ? (
-          mode === "encrypt" ? (
-            <div className="w-full h-full mt-32">
-              <div className="w-full h-full flex items-center flex-col gap-4">
-                <h2 className="text-2xl mb-4">
-                  {mode === "encrypt"
-                    ? "Store a Note On-Chain"
-                    : "Retrieve a Note"}
-                </h2>
-                <textarea
-                  rows={4}
-                  style={{ width: "100%" }}
-                  placeholder="Type your message..."
-                  value={noteText}
-                  onChange={(e) => setNoteText(e.target.value)}
-                  className="outline-none w-full max-w-4xl bg-transparent border-2 border-gray-700 rounded-md p-4 text-left"
-                />
-                <button disabled={loading} className="button">
-                  {loading ? "Storing..." : "Store on CKB"}
-                </button>
-                {txHash && (
-                  <p>
-                    ✅ Stored! Tx:{" "}
-                    <a
-                      href={`https://testnet.explorer.nervos.org/transaction/${txHash}`}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {txHash.slice(0, 20)}...
-                    </a>
-                  </p>
+          <div className="w-full h-full flex flex-col gap-16 justify-center items-center">
+            <div className="w-full h-full flex items-center flex-col gap-4">
+              <h2 className="text-2xl mb-4">Store a Note On-Chain</h2>
+              <textarea
+                rows={4}
+                style={{ width: "100%" }}
+                placeholder="Type your message..."
+                value={noteText}
+                onChange={(e) => setNoteText(e.target.value)}
+                className="outline-none w-full max-w-4xl bg-transparent border-2 border-gray-700 rounded-md p-4 text-left"
+              />
+              <button disabled={loading} className="button">
+                {loading ? (
+                  "Storing..."
+                ) : (
+                  <div className="flex gap-2 justify-center items-center">
+                    <p>Store Message</p>
+                    <IoIosSend className="text-lg" />
+                  </div>
                 )}
+              </button>
+              {txHash && (
+                <p>
+                  ✅ Stored! Tx:{" "}
+                  <a
+                    href={`https://testnet.explorer.nervos.org/transaction/${txHash}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {txHash.slice(0, 20)}...
+                  </a>
+                </p>
+              )}
+            </div>
+            <div>
+              <h2 className="text-2xl mb-4">Stored Notes</h2>
+              <div className="max-w-6xl border-gray-50 grid grid-cols-3 gap-4">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div
+                    key={i}
+                    className="w-full p-4 text-left bg-gray-900/50 hover:bg-gray-900/90 rounded-md transition cursor-pointer"
+                  >
+                    <p className="text-sm text-gray-400">Tx: 0x123...abc</p>
+                    <p>This is a stored note message.</p>
+                  </div>
+                ))}
               </div>
             </div>
-          ) : (
-            <div className="w-full h-full mt-32">
-              <div className="w-full h-full flex items-center flex-col gap-4">
-                <h2 className="text-2xl mb-4">Retrieve a Note Onchain</h2>
-                <input
-                  placeholder="Enter hash..."
-                  value={hashText}
-                  onChange={(e) => setHashText(e.target.value)}
-                  className="outline-none w-full max-w-4xl bg-transparent border-2 border-gray-700 rounded-md p-4 text-left"
-                />
-                <button disabled={loading} className="button">
-                  {loading ? "Retrieving..." : "Retrieve Note"}
-                </button>
-              </div>
-            </div>
-          )
+          </div>
         ) : (
           <div className="w-full h-full flex flex-col gap-4 justify-center items-center">
             <div className="w-16 h-16 mb-2 rounded-full bg-gradient-to-br from-purple-900 via-purple-700 to-purple-500 flex items-center justify-center text-white">
@@ -96,11 +91,6 @@ export default function Home() {
           </div>
         )}
       </div>
-      <footer className="w-screen border-t border-gray-700">
-        <div className="w-full max-w-6xl flex justify-center items-center mx-auto py-6 ">
-          <h3>Powered by Nervos CKB</h3>
-        </div>
-      </footer>
     </div>
   );
 }
