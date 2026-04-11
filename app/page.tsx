@@ -5,10 +5,12 @@ import ConnectWallet from "@/components/ConnectWallet";
 import React, { useState } from "react";
 import { ccc } from "@ckb-ccc/connector-react";
 import { IoIosSend } from "react-icons/io";
+import Message from "@/components/Message";
 
 export type Mode = "encrypt" | "decrypt";
 
 export default function Home() {
+  const [show, setShow] = React.useState(false);
   const [noteText, setNoteText] = React.useState("");
   const [hashText, setHashText] = React.useState("");
   const [txHash, setTxHash] = React.useState("");
@@ -20,7 +22,8 @@ export default function Home() {
   const signer = ccc.useSigner();
 
   return (
-    <div className="w-full h-screen flex flex-col items-center text-center">
+    <div className="relative w-full h-screen flex flex-col items-center text-center">
+      <Message show={show} setShow={setShow} />
       <header className="w-screen border-b border-gray-700">
         <div className="w-full max-w-6xl flex items-center justify-between mx-auto py-6">
           <h1>📝 OnChain Note Storage</h1>
@@ -68,6 +71,7 @@ export default function Home() {
               <div className="max-w-6xl border-gray-50 grid grid-cols-3 gap-4">
                 {[1, 2, 3, 4, 5, 6].map((i) => (
                   <div
+                    onClick={() => setShow(true)}
                     key={i}
                     className="w-full p-4 text-left bg-gray-900/50 hover:bg-gray-900/90 rounded-md transition cursor-pointer"
                   >
