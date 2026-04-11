@@ -1,5 +1,6 @@
 import React from "react";
 import { IoIosClose } from "react-icons/io";
+import { MdDelete, MdEdit } from "react-icons/md";
 
 const Message = ({
   show,
@@ -26,6 +27,10 @@ const Message = ({
           consequatur eveniet illum accusamus nihil est, nesciunt debitis
           doloribus expedita deserunt rerum?
         </p>
+        <div className="flex gap-3 self-end text-3xl">
+          <MdEdit className="cursor-pointer text-gray-500 hover:text-white transition-all duration-200" />
+          <MdDelete className="cursor-pointer text-red-500/50 hover:text-red-500 transition-all duration-200" />
+        </div>
       </div>
     </div>
   );
